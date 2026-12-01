@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raihan Iman Nugroho — GIS & Urban Planning Portfolio</title>
+  <title>Raihan Iman Nugroho — Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,12 +11,15 @@
   <!-- Navigasi -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#" class="logo">Raihan<span>.GIS</span></a>
+      <a href="#" class="logo">
+        <span class="logo-top">Portfolio</span>
+        <span class="logo-bottom">Raihan</span>
+      </a>
       <nav>
         <ul class="nav-links">
           <li><a href="#about" data-id="Tentang" data-en="About">Tentang</a></li>
-          <li><a href="#experience" data-id="Pengalaman" data-en="Experience">Pengalaman</a></li>
           <li><a href="#education" data-id="Pendidikan" data-en="Education">Pendidikan</a></li>
+          <li><a href="#experience" data-id="Pengalaman" data-en="Experience">Pengalaman</a></li>
           <li><a href="#projects" data-id="Proyek" data-en="Projects">Proyek</a></li>
           <li><a href="#organizations" data-id="Organisasi" data-en="Organizations">Organisasi</a></li>
           <li><a href="#skills" data-id="Keahlian" data-en="Skills">Keahlian</a></li>
@@ -28,88 +31,289 @@
 
   <!-- Hero & Summary -->
   <section id="about" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="subtitle" data-id="Perencanaan Wilayah & Kota • GIS • Manajerial" data-en="Urban & Regional Planning • GIS • Managerial">Perencanaan Wilayah & Kota • GIS • Manajerial</p>
+        <h1>Raihan Iman Nugroho</h1>
+        <p class="bio" data-id="Lulusan Cum Laude Perencanaan Wilayah dan Kota (ITS) dengan spesialisasi pada Sistem Informasi Geografis (GIS), penginderaan jauh, dan Spatial Data Science. Berpengalaman dalam kompilasi data spasial, analisis hidrologi, otomasi workflow dengan Python, serta manajemen basis data spasial (PostGIS) untuk mendukung perencanaan berbasis bukti." data-en="Cum Laude graduate in Urban and Regional Planning (ITS) specializing in Geographic Information Systems (GIS), remote sensing, and Spatial Data Science. Experienced in spatial data compilation, hydrological analysis, Python workflow automation, and spatial database management (PostGIS) to support evidence-based planning.">
+          Lulusan Cum Laude Perencanaan Wilayah dan Kota (ITS) dengan spesialisasi pada Sistem Informasi Geografis (GIS), penginderaan jauh, dan Spatial Data Science. Berpengalaman dalam kompilasi data spasial, analisis hidrologi, otomasi workflow dengan Python, serta manajemen basis data spasial (PostGIS) untuk mendukung perencanaan berbasis bukti.
+        </p>
+
+        <!-- Core Tech Stack di Bagian Tentang -->
+        <div class="hero-tools">
+          <span class="tools-label" data-id="Core Tools & Stack:" data-en="Core Tools & Stack:">Core Tools & Stack:</span>
+          <div class="tools-list">
+            <div class="tool-badge">
+              <img src="assets/tool-qgis.webp" alt="QGIS">
+              <span>QGIS</span>
+            </div>
+            <div class="tool-badge">
+              <img src="assets/tool-arcgis.png" alt="ArcGIS">
+              <span>ArcGIS</span>
+            </div>
+            <div class="tool-badge">
+              <img src="assets/tool-gee.jfif" alt="Google Earth Engine">
+              <span>GEE</span>
+            </div>
+            <div class="tool-badge">
+              <img src="assets/tool-python.webp" alt="Python">
+              <span>Python</span>
+            </div>
+            <div class="tool-badge">
+              <img src="assets/tool-postgis.jfif" alt="PostGIS">
+              <span>PostGIS</span>
+            </div>
+            <div class="tool-badge">
+              <img src="assets/tool-autocad.png" alt="AutoCAD">
+              <span>AutoCAD</span>
+            </div>
+            <div class="tool-badge">
+              <img src="assets/tool-sketchup.png" alt="SketchUp">
+              <span>SketchUp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-secondary" data-id="Lihat Portofolio Proyek" data-en="View Project Portfolio">Lihat Portofolio Proyek</a>
+          <a href="assets/cv-raihan-gis.pdf" download class="btn-secondary" data-id="Unduh CV — GIS Focused" data-en="Download CV — GIS Focused">Unduh CV — GIS Focused</a>
+          <a href="assets/cv-raihan-planning.pdf" download class="btn-secondary" data-id="Unduh CV — Full Profile" data-en="Download CV — Full Profile">Unduh CV — Full Profile</a>
+          <a href="#contact" class="btn-secondary" data-id="Kontak" data-en="Contact">Kontak</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="assets/foto-title-bg.png" alt="Foto Profil Raihan Iman Nugroho">
+      </div>
+    </div>
+  </section>
+
+<!-- Pendidikan -->
+  <section id="education" class="section bg-light">
     <div class="container">
-      <p class="subtitle" data-id="Perencanaan Wilayah & Kota • Analisis Spasial • GIS" data-en="Urban & Regional Planning • Spatial Analysis • GIS">Perencanaan Wilayah & Kota • Analisis Spasial • GIS</p>
-      <h1>Raihan Iman Nugroho</h1>
-      <p class="bio" data-id="Lulusan Cum Laude Perencanaan Wilayah dan Kota (ITS) dengan spesialisasi pada Sistem Informasi Geografis (GIS), penginderaan jauh, dan Spatial Data Science. Berpengalaman dalam kompilasi data spasial, analisis hidrologi, otomasi workflow dengan Python, serta manajemen basis data spasial (PostGIS) untuk mendukung perencanaan berbasis bukti." data-en="Cum Laude graduate in Urban and Regional Planning (ITS) specializing in Geographic Information Systems (GIS), remote sensing, and Spatial Data Science. Experienced in spatial data compilation, hydrological analysis, Python workflow automation, and spatial database management (PostGIS) to support evidence-based planning.">
-        Lulusan Cum Laude Perencanaan Wilayah dan Kota (ITS) dengan spesialisasi pada Sistem Informasi Geografis (GIS), penginderaan jauh, dan Spatial Data Science. Berpengalaman dalam kompilasi data spasial, analisis hidrologi, otomasi workflow dengan Python, serta manajemen basis data spasial (PostGIS) untuk mendukung perencanaan berbasis bukti.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary" data-id="Lihat Portofolio Proyek" data-en="View Project Portfolio">Lihat Portofolio Proyek</a>
-        <a href="assets/cv-raihan.pdf" download class="btn-secondary" data-id="Unduh CV (PDF)" data-en="Download CV (PDF)">Unduh CV (PDF)</a>
-        <a href="#contact" class="btn-outline" data-id="Kontak" data-en="Contact">Kontak</a>
+      <div class="section-heading">
+        <span class="section-num">01</span>
+        <h2 class="section-title" data-id="Pendidikan" data-en="Education">Pendidikan</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item clickable-card">
+          <div class="timeline-header">
+            <div class="exp-title-group">
+              <div class="company-logo">
+                <img src="assets/logo-its.png" alt="Logo ITS">
+              </div>
+              <div>
+                <h3 class="item-title">Institut Teknologi Sepuluh Nopember (ITS), Surabaya</h3>
+                <p class="institution item-subtitle" data-id="S1 Perencanaan Wilayah dan Kota — IPK 3.59/4.00 (Cum Laude)" data-en="B.Sc. in Urban and Regional Planning — GPA 3.59/4.00 (Cum Laude)">S1 Perencanaan Wilayah dan Kota — IPK 3.59/4.00 (Cum Laude)</p>
+              </div>
+            </div>
+            <span class="period item-period" data-id="2022 – 2026" data-en="2022 – 2026">2022 – 2026</span>
+          </div>
+          <p class="desc-text" style="margin-top: 12px;" data-id="Tugas Akhir: Analisis Transisi Pilihan Mobilitas Menggunakan Metro Jabar Trans dengan Stage Model Of Self-Regulated Behavior Change (SSBC)." data-en="Undergraduate Thesis: Mobility Choice Transition Analysis Using Metro Jabar Trans with the Stage Model of Self-Regulated Behavior Change (SSBC).">
+            Tugas Akhir: Analisis Transisi Pilihan Mobilitas Menggunakan Metro Jabar Trans dengan Stage Model Of Self-Regulated Behavior Change (SSBC).
+          </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li><strong>Konteks & Ruang Lingkup:</strong> Mengkaji proses transisi peralihan moda masyarakat metropolitan Bandung Raya (populasi 9,23 juta jiwa; 6 koridor BRT Metro Jabar Trans) dari kendaraan pribadi ke transportasi umum berbasis kerangka dinamis <em>Stage Model of Self-Regulated Behavior Change</em> (SSBC).</li>
+                <li><strong>Metodologi & Pemodelan:</strong> Melakukan <em>self-diagnosis assessment</em> terhadap 247 responden yang dianalisis menggunakan distribusi frekuensi, uji beda non-parametrik (<em>Welch's ANOVA</em> & <em>Welch's t-test</em>), serta pemodelan persamaan struktural (PLS-SEM) dengan 17 variabel laten.</li>
+                <li><strong>Temuan Utama:</strong> Membuktikan peningkatan signifikan pada ketiga level niat (<em>Goal</em>, <em>Behavioral</em>, dan <em>Implementation Intention</em>) di setiap batas transisi tahap; peralihan paling kuat didorong oleh faktor <em>Kelayakan Tujuan</em> (&beta; = 0,578), <em>Kontrol atas Alternatif Perilaku</em> (&beta; = 0,543), dan <em>Efikasi Diri Pemeliharaan</em> (&beta; = 0,452).</li>
+                <li><strong>Rekomendasi Kebijakan:</strong> Merumuskan strategi intervensi transportasi publik bagi Pemerintah Provinsi Jawa Barat berbasis tahap kesiapan perilaku pengguna—berfokus pada kemudahan akses informasi rute/tarif dan kejelasan rencana operasional harian dibanding sekadar kampanye sikap subjektif.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li><strong>Context & Scope:</strong> Investigated the modal shift transition of Greater Bandung commuters (9.23 million population; 6 Metro Jabar Trans BRT corridors) from private vehicles to public transit using the dynamic <em>Stage Model of Self-Regulated Behavior Change</em> (SSBC).</li>
+                <li><strong>Methodology & Modeling:</strong> Conducted a <em>self-diagnosis assessment</em> across 247 respondents analyzed via frequency distribution, non-parametric variance tests (<em>Welch's ANOVA</em> & <em>Welch's t-test</em>), and Partial Least Squares Structural Equation Modeling (PLS-SEM) covering 17 latent variables.</li>
+                <li><strong>Key Findings:</strong> Confirmed statistically significant increases across all three intention levels (<em>Goal</em>, <em>Behavioral</em>, and <em>Implementation Intention</em>) at each stage boundary; transitions were predominantly driven by <em>Goal Feasibility</em> (&beta; beta = 0.578), <em>Control Over Behavioral Alternatives</em> (&beta; = 0.543), and <em>Maintenance Self-Efficacy</em> (&beta; = 0.452).</li>
+                <li><strong>Policy Recommendations:</strong> Formulated stage-tailored public transit interventions for the West Java Provincial Government—prioritizing accessible route/fare information and actionable daily commuting plans over subjective attitude campaigns.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/pendidikan-its-2.png" alt="Peta Ruang Lingkup Wilayah & 6 Koridor Metro Jabar Trans Bandung Raya">
+              <img src="assets/pendidikan-its-1.png" alt="Hasil Pemodelan Struktural PLS-SEM & Bootstrapping Teori SSBC">
+              <img src="assets/pendidikan-its-3.png" alt="Tingkat Intention pada setiap Kelompok Tahapan SSBC">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Pengalaman Profesional -->
-  <section id="experience" class="section bg-light">
+  <section id="experience" class="section">
     <div class="container">
-      <h2 class="section-title" data-id="Pengalaman Profesional" data-en="Professional Experience">Pengalaman Profesional</h2>
+      <div class="section-heading">
+        <span class="section-num">02</span>
+        <h2 class="section-title" data-id="Pengalaman Profesional" data-en="Professional Experience">Pengalaman Profesional</h2>
+      </div>
+      
       <div class="timeline">
         
-        <div class="timeline-item">
+        <!-- Pengalaman 1: Urbansolv -->
+        <div class="timeline-item clickable-card">
           <div class="timeline-header">
-            <div>
-              <h3 data-id="GIS & Spatial Data Intern" data-en="GIS & Spatial Data Intern">GIS & Spatial Data Intern</h3>
-              <p class="institution">Urbansolv</p>
+            <div class="exp-title-group">
+              <div class="company-logo">
+                <img src="assets/logo-urbansolv.png" alt="Logo Urbansolv">
+              </div>
+              <div>
+                <h3 class="item-title" data-id="Geospatial Analyst & GIS Specialist Intern" data-en="Geospatial Analyst & GIS Specialist Intern">Geospatial Analyst & GIS Specialist Intern</h3>
+                <p class="institution item-subtitle">Urbansolv — Bandung, Indonesia</p>
+              </div>
             </div>
-            <span class="period" data-id="2026 (6 Bulan)" data-en="2026 (6 Months)">2026 (6 Bulan)</span>
+            <span class="period item-period" data-id="Juni 2026 – Sekarang" data-en="June 2026 – Present">Juni 2026 – Sekarang</span>
           </div>
-          <ul class="bullet-list">
-            <li data-id="Berkontribusi dalam kompilasi data spasial, web scraping data tata ruang (RDTR), dan analisis spasial pada proyek DRI Digital Triplet, InSite, Sleman Digital Twin, dan BP Tapera." data-en="Contributed to spatial data compilation, spatial planning web scraping (RDTR), and spatial analysis across DRI Digital Triplet, InSite, Sleman Digital Twin, and BP Tapera projects.">Berkontribusi dalam kompilasi data spasial, web scraping data tata ruang (RDTR), dan analisis spasial pada proyek DRI Digital Triplet, InSite, Sleman Digital Twin, dan BP Tapera.</li>
-            <li data-id="Melakukan digitasi lebih dari 10.000 persil lahan sebagai basis data spasial fundamental untuk proyek DRI Digital Triplet." data-en="Digitized over 10,000 land parcel features as foundational spatial data for the DRI Digital Triplet project.">Melakukan digitasi lebih dari 10.000 persil lahan sebagai basis data spasial fundamental untuk proyek DRI Digital Triplet.</li>
-            <li data-id="Mengembangkan alur kerja intervensi hidrologi dan otomasi pengolahan data menggunakan Python." data-en="Developed hydrological intervention workflows and data processing automation using Python.">Mengembangkan alur kerja intervensi hidrologi dan otomasi pengolahan data menggunakan Python.</li>
-          </ul>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Menganalisis <em>spatial network</em> untuk distribusi ritel, apartemen, dan rumah tapak di lokasi pilihan klien untuk mendukung keputusan pemilihan lokasi strategis.</li>
+                <li>Mengompilasi data titik fasilitas dari google maps, kebencanaan, DEM dan kelerengan untuk dataset proyek BP Tapera.</li>
+                <li>Mengotomatisasi <em>scraping</em> data geospasial menggunakan Python untuk keperluan dataset proyek InSite.</li>
+                <li>Melakukan digitasi lebih dari 5.000 fitur poligon bidang tanah untuk membangun dataset bagi proyek DRI Digital Triplet.</li>
+                <li>Mendukung koordinasi antar divisi dalam perancangan dan pengembangan platform DRI Digital Triplet untuk meningkatkan pengambilan keputusan spasial perkotaan.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Analyzed spatial networks for retail, apartment, and landed housing distribution across client-selected sites to support strategic site selection decisions.</li>
+                <li>Compiled facility point data from Google Maps, disaster hazard records, Digital Elevation Models (DEM), and slope layers for the BP Tapera project dataset.</li>    
+                <li>Automated geospatial data scraping using Python to build datasets for the InSite project.</li>
+                <li>Digitized over 5,000 land parcel polygon features to develop foundational datasets for the DRI Digital Triplet project.</li>
+                <li>Supported cross-divisional coordination in designing and developing the DRI Digital Triplet platform to enhance urban spatial decision-making.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/magang-urbansolv-1.png" alt="Scrapping Data Geospasial Google Maps">
+              <img src="assets/magang-urbansolv-2.png" alt="Network Analysis Demo InSite">
+              <img src="assets/magang-urbansolv-3.png" alt="Otomatisasi Analisis menggunakan AI">
+              <img src="assets/magang-urbansolv-4.png" alt="Buffer Analysis untuk Demo Proyek BP Tapera">
+            </div>
+          </div>
         </div>
 
-        <div class="timeline-item">
+        <!-- Pengalaman 2: PT. Griyo Mapan Santoso -->
+        <div class="timeline-item clickable-card">
           <div class="timeline-header">
-            <div>
-              <h3 data-id="Asisten Dosen" data-en="Teaching Assistant">Asisten Dosen</h3>
-              <p class="institution">Institut Teknologi Sepuluh Nopember (ITS)</p>
+            <div class="exp-title-group">
+              <div class="company-logo">
+                <img src="assets/logo-gms.jpg" alt="Logo PT. Griyo Mapan Santoso">
+              </div>
+              <div>
+                <h3 class="item-title" data-id="Project Division Intern" data-en="Project Division Intern">Project Division Intern</h3>
+                <p class="institution item-subtitle">PT. Griyo Mapan Santoso — Surabaya, Indonesia</p>
+              </div>
             </div>
-            <span class="period" data-id="1 Tahun" data-en="1 Year">1 Tahun</span>
+            <span class="period item-period" data-id="April 2026 – Juni 2026" data-en="April 2026 – June 2026">April 2026 – Juni 2026</span>
           </div>
-          <ul class="bullet-list">
-            <li data-id="Membantu pelaksanaan praktikum, asistensi analisis perencanaan, serta evaluasi tugas akademik mahasiswa." data-en="Assisted in laboratory sessions, planning analysis tutorials, and academic assignment evaluations.">Membantu pelaksanaan praktikum, asistensi analisis perencanaan, serta evaluasi tugas akademik mahasiswa.</li>
-          </ul>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Menganalisis kesesuaian proyek pembangunan Central Park Merr V untuk memastikan kepatuhannya terhadap peraturan zonasi.</li>
+                <li>Melakukan <em>plotting</em> gambar konstruksi, arsitektur, dan MEP untuk mendukung pengajuan Persetujuan Bangunan Gedung (PBG).</li>
+                <li>Memetakan dan mendokumentasikan titik-titik sistem Instalasi Pengolahan Air Limbah (IPAL) pada jaringan infrastruktur Central Park Merr V.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Analyzed the Central Park Merr V development project to ensure compliance with local zoning regulations.</li>
+                <li>Plotted construction, architectural, and MEP drawings to support Building Approval (PBG) submissions.</li>
+                <li>Mapped and documented Wastewater Treatment Plant (IPAL) system points across the Central Park Merr V infrastructure network.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/magang-gms-1.png" alt="Plotting Rencana Proyek untuk pengajuan PBG">
+              <img src="assets/magang-gms-2.png" alt="Kesesuaian Siteplan Proyek terhadap RDTR Kota Surabaya">
+            </div>
+          </div>
         </div>
 
-        <div class="timeline-item">
+        <!-- Pengalaman 3: Bapperida Kota Bandung -->
+        <div class="timeline-item clickable-card">
           <div class="timeline-header">
-            <div>
-              <h3 data-id="Pengalaman Magang Lainnya (2 Penempatan)" data-en="Additional Internship Placements (2 Roles)">Pengalaman Magang Lainnya (2 Penempatan)</h3>
-              <p class="institution" data-id="Instansi / Konsultan Perencanaan" data-en="Planning Institutions / Consultancies">Instansi / Konsultan Perencanaan</p>
+            <div class="exp-title-group">
+              <div class="company-logo">
+                <img src="assets/logo-bandung.ico" alt="Logo Pemerintah Kota Bandung">
+              </div>
+              <div>
+                <h3 class="item-title" data-id="Intern Divisi Perencanaan Pembangunan dan Pengembangan Wilayah" data-en="Regional Development & Planning Division Intern">Intern Divisi Perencanaan Pembangunan dan Pengembangan Wilayah</h3>
+                <p class="institution item-subtitle" data-id="Badan Perencanaan Pembangunan, Riset dan Inovasi Kota Bandung - Bandung, Indonesia" data-en="Regional Development, Research and Innovation Agency (Bapperida) of Bandung City">Badan Perencanaan Pembangunan, Riset dan Inovasi Kota Bandung - Bandung, Indonesia</p>
+              </div>
             </div>
-            <span class="period">2024 – 2025</span>
+            <span class="period item-period" data-id="Juni 2025 – Agustus 2025" data-en="June 2025 – August 2025">Juni 2025 – Agustus 2025</span>
           </div>
-          <ul class="bullet-list">
-            <li data-id="Isi ringkasan tugas dan capaian dari dua pengalaman magangmu sebelumnya di bagian ini." data-en="Fill in the summary of responsibilities and achievements from your two previous internships here.">Isi ringkasan tugas dan capaian dari dua pengalaman magangmu sebelumnya di bagian ini.</li>
-          </ul>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Mengumpulkan data isu strategis dari Organisasi Perangkat Daerah (OPD) melalui <em>roadshow</em> terstruktur di seluruh wilayah Kota Bandung.</li>
+                <li>Melakukan analisis data spasial dan pembuatan <em>layout</em> peta untuk 30 kecamatan guna mengidentifikasi dan memvisualisasikan isu strategis Kota Bandung.</li>
+                <li>Melakukan sinkronisasi program perangkat daerah dengan Rencana Pembangunan Jangka Menengah Daerah (RPJMD) Kota Bandung.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Collected strategic issue data from Regional Apparatus Organizations (OPD) through structured roadshows across Bandung City.</li>
+                <li>Conducted spatial data analysis and map layout design for 30 districts to identify and visualize strategic urban issues in Bandung City.</li>
+                <li>Synchronizated the regional agency programs with the Bandung City Medium-Term Development Plan (RPJMD).</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/magang-bandung-1-1.png" alt="Pete Tingkat Pelayanan Ruas Jalan di Kota Bandung">
+              <img src="assets/magang-bandung-4.png" alt="Peta Sebaran Titik Genangan di Kecamatan Sumur Bandung">
+              <img src="assets/magang-bandung-2.png" alt="Kegiatan Roadshow Pengumpulan data Geospasial BPBD Kota Bandung">  
+              <img src="assets/magang-bandung-3.jpg" alt="Presentasi Materi Kebijakan Polluter Pays Principle">
+            </div>
+          </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- Pendidikan -->
-  <section id="education" class="section">
-    <div class="container">
-      <h2 class="section-title" data-id="Pendidikan" data-en="Education">Pendidikan</h2>
-      <div class="timeline">
-        <div class="timeline-item">
+        <!-- Pengalaman 4: Asisten Praktikum PWK ITS -->
+        <div class="timeline-item clickable-card">
           <div class="timeline-header">
-            <div>
-              <h3>Institut Teknologi Sepuluh Nopember (ITS), Surabaya</h3>
-              <p class="institution" data-id="S1 Perencanaan Wilayah dan Kota — Predikat Cum Laude" data-en="B.Sc. in Urban and Regional Planning — Cum Laude">S1 Perencanaan Wilayah dan Kota — Predikat Cum Laude</p>
+            <div class="exp-title-group">
+              <div class="company-logo">
+                <img src="assets/logo-pwk.jfif" alt="Logo ITS">
+              </div>
+              <div>
+                <h3 class="item-title" data-id="Asisten Praktikum Laboratorium Transportasi dan Analisis Spasial" data-en="Teaching Assistant — Transportation & Spatial Analysis Laboratory">Asisten Praktikum Laboratorium Transportasi dan Analisis Spasial</h3>
+                <p class="institution item-subtitle" data-id="Departemen Perencanaan Wilayah dan Kota ITS — Surabaya, Indonesia" data-en="Department of Urban and Regional Planning, ITS — Surabaya">Departemen Perencanaan Wilayah dan Kota ITS — Surabaya, Indonesia</p>
+              </div>
             </div>
-            <span class="period" data-id="Lulus 2026" data-en="Graduated 2026">Lulus 2026</span>
+            <span class="period item-period" data-id="September 2024 – Juni 2025" data-en="September 2024 – June 2025">September 2024 – Juni 2025</span>
           </div>
-          <p class="desc-text" data-id="Tugas Akhir: Pemodelan kuantitatif transisi perilaku mobilitas Metro Jabar Trans di Bandung Raya menggunakan SSBC, Welch's ANOVA, dan PLS-SEM (247 responden)." data-en="Undergraduate Thesis: Quantitative modeling of Metro Jabar Trans mobility behavior transition in Bandung Raya using SSBC, Welch's ANOVA, and PLS-SEM (247 respondents).">
-            Tugas Akhir: Pemodelan kuantitatif transisi perilaku mobilitas Metro Jabar Trans di Bandung Raya menggunakan SSBC, Welch's ANOVA, dan PLS-SEM (247 responden).
-          </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Membimbing dan mengajar 40 mahasiswa dalam sesi praktikum GIS yang mencakup <em>multicriteria decision analysis</em> (MCDA), <em>network analysis</em>, GEE, analisis raster dan permukaan, serta WebGIS.</li>
+                <li>Memfasilitasi pelatihan praktik SketchUp dan Enscape untuk visualisasi spasial dan pemodelan 3D.</li>
+                <li>Mengevaluasi kinerja mahasiswa melalui <em>post-test</em> dan tugas praktikum untuk menilai capaian pembelajaran.</li>
+                <li>Memfasilitasi konsultasi teknis dan pendampingan dalam penggunaan perangkat lunak GIS serta alur kerja analisis spasial dalam proyek utama mahasiswa.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Guided and taught 40 students in GIS laboratory sessions covering multicriteria decision analysis (MCDA), network analysis, GEE, raster and surface analysis, and WebGIS.</li>
+                <li>Facilitated hands-on SketchUp and Enscape training for spatial visualization and 3D modeling.</li>
+                <li>Evaluated student performance through post-tests and lab assignments to assess learning outcomes.</li>
+                <li>Facilitated technical consultations and mentoring on GIS software usage and spatial analysis workflows for student capstone projects.</li>
+              </ul>   
+            </div>
+            <div class="detail-images">
+              <img src="assets/asdos-its-1.png" alt="Dokumentasi Asisten Praktikum ITS 1">
+              <img src="assets/asdos-its-2.jpeg" alt="Dokumentasi Asisten Praktikum ITS 1">              
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -117,14 +321,20 @@
   <!-- Proyek Pilihan -->
   <section id="projects" class="section bg-light">
     <div class="container">
-      <h2 class="section-title" data-id="Portofolio Proyek" data-en="Project Portfolio">Portofolio Proyek</h2>
-      <p class="section-desc" data-id="Klik pada gambar peta atau visualisasi untuk melihat detail resolusi penuh." data-en="Click on any map or visualization image to view full-resolution details.">Klik pada gambar peta atau visualisasi untuk melihat detail resolusi penuh.</p>
+      <div class="section-heading">
+        <span class="section-num">03</span>
+        <h2 class="section-title" data-id="Portofolio Proyek" data-en="Project Portfolio">Portofolio Proyek</h2>
+      </div>
+      <p class="section-desc" data-id="Klik pada kartu proyek untuk membaca metodologi lengkap dan melihat seluruh peta hasil analisis." data-en="Click on any project card to read full methodology and view all analytical maps.">Klik pada kartu proyek untuk membaca metodologi lengkap dan melihat seluruh peta hasil analisis.</p>
+
+      <!-- Panel Pratinjau Detail di Atas Baris Proyek -->
+      <div id="project-preview-panel" class="grid-preview-panel"></div>
 
       <div class="project-grid">
         <!-- Proyek 1 -->
-        <article class="card">
+        <article class="card clickable-card">
           <div class="card-img-wrapper">
-            <img src="assets/proyek-1.jpg" alt="Proyek 1" class="zoomable">
+            <img src="assets/proyek-1.png" alt="Proyek 1">
           </div>
           <div class="card-body">
             <div class="tags">
@@ -132,46 +342,99 @@
               <span>Python</span>
               <span>Random Forest</span>
             </div>
-            <h3 data-id="Estimasi Biomassa & Cadangan Karbon Bandung Raya" data-en="Aboveground Biomass & Carbon Stock Estimation in Bandung Raya">Estimasi Biomassa & Cadangan Karbon Bandung Raya</h3>
-            <p data-id="Integrasi data LiDAR NASA GEDI L4A dengan citra Sentinel-1 dan Sentinel-2 menggunakan regresi Random Forest untuk memetakan distribusi cadangan karbon." data-en="Integration of NASA GEDI L4A LiDAR data with Sentinel-1 and Sentinel-2 imagery using Random Forest regression to map carbon stock distribution.">
-              Integrasi data LiDAR NASA GEDI L4A dengan citra Sentinel-1 dan Sentinel-2 menggunakan regresi Random Forest untuk memetakan distribusi cadangan karbon.
-            </p>
+            <!-- Ringkasan Depan Kartu Proyek -->
+          <h3 class="item-title" data-id="Pemetaan Dinamika Stok Karbon Bandung Utara (2020–2025)" data-en="Carbon Stock Dynamics Mapping in North Bandung (2020–2025)">Pemetaan Dinamika Stok Karbon Bandung Utara (2020–2025)</h3>
+          <p class="desc-text" data-id="Estimasi biomassa di atas permukaan tanah (AGBD) dan perubahan densitas karbon multitemporal menggunakan algoritma Random Forest Regression berbasis integrasi data multi-sensor GEDI L4A, Sentinel-1, dan Sentinel-2." data-en="Estimated above-ground biomass density (AGBD) and multitemporal carbon density changes using a Random Forest Regression model integrating GEDI L4A, Sentinel-1, and Sentinel-2 multi-sensor data.">
+            Estimasi biomassa di atas permukaan tanah (AGBD) dan perubahan densitas karbon multitemporal menggunakan algoritma Random Forest Regression berbasis integrasi data multi-sensor GEDI L4A, Sentinel-1, dan Sentinel-2.
+          </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <!-- Konten Detail Accordion -->
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li><strong>Integrasi Data Multi-Sensor:</strong> Menggabungkan data LiDAR ruang angkasa <em>GEDI L4A</em> sebagai sampel referensi <em>Above-Ground Biomass Density</em> (AGBD) dengan citra radar <em>Sentinel-1</em> (polarisasi VV & VH) dan citra optik <em>Sentinel-2</em> sebagai variabel prediktor.</li>
+                <li><strong>Pemodelan Machine Learning:</strong> Mengembangkan alur kerja <em>Random Forest Regression</em> menggunakan Python di Google Colab dan Google Earth Engine (GEE) Python API untuk mengestimasi distribusi spasial AGBD tahun 2020 dan 2025.</li>
+                <li><strong>Konversi & Analisis Perubahan Karbon:</strong> Mengonversi hasil prediksi AGBD menjadi estimasi densitas karbon menggunakan faktor fraksi karbon 0,47 serta menyusun peta selisih spasial (<em>spatial difference map</em>) periode 2020–2025.</li>
+                <li><strong>Temuan Spasial Utama:</strong> Mengidentifikasi variasi spasial dinamika karbon di kawasan Bandung Utara, meliputi penurunan densitas karbon di sejumlah segmen perbatasan selatan dan bagian utara, area peningkatan karbon yang tersebar, serta zona tutupan vegetasi yang relatif stabil.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li><strong>Multi-Sensor Data Integration:</strong> Combined spaceborne LiDAR <em>GEDI L4A</em> data as Above-Ground Biomass Density (AGBD) reference samples with <em>Sentinel-1</em> radar backscatter (VV & VH polarizations) and <em>Sentinel-2</em> optical bands as predictor variables.</li>
+                <li><strong>Machine Learning Modeling:</strong> Developed a <em>Random Forest Regression</em> workflow using Python in Google Colab and the Google Earth Engine (GEE) Python API to estimate spatial AGBD distributions for 2020 and 2025.</li>
+                <li><strong>Carbon Conversion & Change Analysis:</strong> Converted predicted AGBD into carbon density estimates using a 0.47 carbon fraction factor and generated a 2020–2025 spatial difference map.</li>
+                <li><strong>Key Spatial Findings:</strong> Identified spatially varied carbon dynamics across North Bandung, highlighting carbon density decreases along parts of the southern boundary and northern sections, scattered carbon gains, and relatively stable vegetation zones.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/proyek-karbon.png">
+            </div>
+
           </div>
         </article>
 
         <!-- Proyek 2 -->
-        <article class="card">
+        <article class="card clickable-card">
           <div class="card-img-wrapper">
-            <img src="assets/proyek-2.jpg" alt="Proyek 2" class="zoomable">
+            <img src="assets/proyek-2.jpg" alt="Proyek 2">
           </div>
           <div class="card-body">
             <div class="tags">
-              <span>QGIS</span>
-              <span>Digitasi Spasial</span>
-              <span>Digital Twin</span>
+              <span>Python</span>
+              <span>Random Forest</span>
+              <span>Landsat</span>
             </div>
-            <h3 data-id="Pemetaan Dasar & Kompilasi Spasial DRI Digital Triplet" data-en="Base Mapping & Spatial Compilation for DRI Digital Triplet">Pemetaan Dasar & Kompilasi Spasial DRI Digital Triplet</h3>
-            <p data-id="Penyusunan basis data spasial skala mikro melalui digitasi lebih dari 10.000 persil lahan serta integrasi alur kerja analisis hidrologi." data-en="Development of micro-scale spatial databases through digitizing over 10,000 land parcels and integrating hydrological analysis workflows.">
-              Penyusunan basis data spasial skala mikro melalui digitasi lebih dari 10.000 persil lahan serta integrasi alur kerja analisis hidrologi.
+            <h3 class="item-title" data-id="Analisis Perubahan Tutupan Lahan Kawasan Bandung Utara (2005–2025)" data-en="Land Cover Change Analysis in North Bandung Area (2005–2025)">Analisis Perubahan Tutupan Lahan Kawasan Bandung Utara (2005–2025)</h3>
+            <p class="item-subtitle" style="display:none;" data-id="Machine Learning & Klasifikasi Citra" data-en="Machine Learning & Image Classification">Machine Learning & Klasifikasi Citra</p>
+            <p data-id="Klasifikasi tutupan lahan multi-temporal berbasis machine learning Random Forest menggunakan citra Landsat 7, 8, dan 9." data-en="Multi-temporal land cover classification based on Random Forest machine learning using Landsat 7, 8, and 9 imagery.">
+              Klasifikasi tutupan lahan multi-temporal berbasis machine learning Random Forest menggunakan citra Landsat 7, 8, dan 9.
             </p>
+            <span class="click-hint" data-id="Lihat detail & peta →" data-en="View details & maps →">Lihat detail & peta →</span>
+          </div>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <p><strong>Ringkasan Analisis:</strong> Menganalisis dinamika perubahan lima kelas tutupan lahan di Kawasan Bandung Utara selama 20 tahun (2005–2025) menggunakan klasifikasi Random Forest di Python, dilengkapi evaluasi akurasi dengan <em>Kappa Coefficient</em> dan <em>Overall Accuracy</em>.</p>
+            </div>
+            <div class="detail-en">
+              <p><strong>Analysis Summary:</strong> Analyzed 20-year dynamics across five land cover classes in the North Bandung Area (2005–2025) using Random Forest classification in Python, validated via Kappa Coefficient and Overall Accuracy metrics.</p>
+            </div>
+            <div class="detail-images">
+              <img src="assets/proyek-2.jpg" alt="Peta Perubahan Tutupan Lahan KBU">
+            </div>
           </div>
         </article>
 
         <!-- Proyek 3 -->
-        <article class="card">
+        <article class="card clickable-card">
           <div class="card-img-wrapper">
-            <img src="assets/proyek-3.jpg" alt="Proyek 3" class="zoomable">
+            <img src="assets/proyek-3.jpg" alt="Proyek 3">
           </div>
           <div class="card-body">
             <div class="tags">
-              <span>PLS-SEM</span>
-              <span>Transport Planning</span>
-              <span>Spatial Analysis</span>
+              <span>QGIS</span>
+              <span>WebGIS</span>
+              <span>Network Analysis</span>
             </div>
-            <h3 data-id="Pemodelan Transisi Mobilitas Metro Jabar Trans" data-en="Mobility Transition Modeling of Metro Jabar Trans">Pemodelan Transisi Mobilitas Metro Jabar Trans</h3>
-            <p data-id="Evaluasi faktor pendorong perpindahan moda transportasi publik di kawasan metropolitan Bandung Raya berbasis survei kuantitatif dan pemodelan statistik." data-en="Evaluation of modal shift drivers toward public transit in the Bandung Raya metropolitan area based on quantitative surveys and statistical modeling.">
-              Evaluasi faktor pendorong perpindahan moda transportasi publik di kawasan metropolitan Bandung Raya berbasis survei kuantitatif dan pemodelan statistik.
+            <h3 class="item-title" data-id="Analisis Bahaya Longsor & Rute Evakuasi Sesar Lembang" data-en="Landslide Hazard & Evacuation Route Analysis in Lembang Fault">Analisis Bahaya Longsor & Rute Evakuasi Sesar Lembang</h3>
+            <p class="item-subtitle" style="display:none;" data-id="Mitigasi Bencana & WebGIS" data-en="Disaster Mitigation & WebGIS">Mitigasi Bencana & WebGIS</p>
+            <p data-id="Penilaian kerawanan longsor berbasis metodologi BNPB serta pemodelan jalur dan titik evakuasi yang divisualisasikan melalui WebGIS." data-en="Landslide susceptibility assessment using BNPB methodology alongside evacuation route and shelter modeling visualized via WebGIS.">
+              Penilaian kerawanan longsor berbasis metodologi BNPB serta pemodelan jalur dan titik evakuasi yang divisualisasikan melalui WebGIS.
             </p>
+            <span class="click-hint" data-id="Lihat detail & peta →" data-en="View details & maps →">Lihat detail & peta →</span>
+          </div>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <p><strong>Hasil Utama:</strong> Mengombinasikan analisis bahaya longsor standar BNPB dengan <em>network analysis</em> jaringan jalan untuk menentukan rute evakuasi tercepat menuju titik kumpul aman di sekitar zona Sesar Lembang.</p>
+            </div>
+            <div class="detail-en">
+              <p><strong>Key Outcomes:</strong> Combined BNPB-standard landslide hazard assessment with road network analysis to identify optimal evacuation routes toward safe assembly points along the Lembang Fault zone.</p>
+            </div>
+            <div class="detail-images">
+              <img src="assets/proyek-3.jpg" alt="Peta Bahaya Longsor dan Rute Evakuasi">
+            </div>
           </div>
         </article>
       </div>
@@ -181,43 +444,160 @@
   <!-- Pengalaman Organisasi -->
   <section id="organizations" class="section">
     <div class="container">
-      <h2 class="section-title" data-id="Pengalaman Organisasi & Kepemimpinan" data-en="Organizational & Leadership Experience">Pengalaman Organisasi & Kepemimpinan</h2>
+      <div class="section-heading">
+        <span class="section-num">04</span>
+        <h2 class="section-title" data-id="Pengalaman Organisasi & Kepemimpinan" data-en="Organizational & Leadership Experience">Pengalaman Organisasi & Kepemimpinan</h2>
+      </div>
+      <p class="section-desc" data-id="Klik pada kartu organisasi untuk melihat rincian peran dan dokumentasi acara." data-en="Click on any organization card to view role details and event documentation.">Klik pada kartu organisasi untuk melihat rincian peran dan dokumentasi acara.</p>
+
+      <!-- Panel Pratinjau Detail di Atas Baris Organisasi -->
+      <div id="org-preview-panel" class="grid-preview-panel"></div>
+
       <div class="org-grid">
         
-        <div class="org-card">
-          <span class="period-badge">Apr 2025 – Des 2025</span>
-          <h3 data-id="Kepala Departemen Hubungan Eksternal" data-en="Head of External Relations Department">Kepala Departemen Hubungan Eksternal</h3>
-          <p class="institution">HMPL ITS</p>
-          <p class="desc-text" data-id="Memimpin rekrutmen staf, mengeksekusi 4 program kerja utama & 3 agenda departemen, menjalin kolaborasi dengan ITB, UNS, dan Sinarmas Land, serta menyusun basis data jaringan lebih dari 200 alumni." data-en="Led staff recruitment, executed 4 main programs & 3 departmental agendas, built partnerships with ITB, UNS, and Sinarmas Land, and compiled an alumni network database of over 200 alumni.">
-            Memimpin rekrutmen staf, mengeksekusi 4 program kerja utama & 3 agenda departemen, menjalin kolaborasi dengan ITB, UNS, dan Sinarmas Land, serta menyusun basis data jaringan lebih dari 200 alumni.
+        <!-- Organisasi 1 -->
+        <div class="org-card clickable-card">
+          <span class="period-badge item-period">Apr 2025 – Des 2025</span>
+          <h3 class="item-title" data-id="Kepala Departemen Hubungan Eksternal" data-en="Head of External Relations Department">Kepala Departemen Hubungan Eksternal</h3>
+          <p class="institution item-subtitle">HMPL ITS</p>
+          <p class="desc-text" data-id="Mengelola tim 8 staf dalam 2 biro, mengeksekusi 4 program kerja utama & 3 agenda, menjalin kolaborasi dengan ITB, UNS, dan Sinarmas Land, serta menyusun database > 200 alumni." data-en="Managed an 8-staff team across 2 bureaus, executed 4 main programs & 3 agendas, built partnerships with ITB, UNS, and Sinarmas Land, and compiled a database of > 200 alumni.">
+            Mengelola tim 8 staf dalam 2 biro, mengeksekusi 4 program kerja utama & 3 agenda, menjalin kolaborasi dengan ITB, UNS, dan Sinarmas Land, serta menyusun database > 200 alumni.
           </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Mengelola tim yang terdiri dari 8 staf dalam 2 biro untuk melaksanakan 4 program kerja utama dan 3 agenda departemen.</li>
+                <li>Membangun kolaborasi eksternal bersama himpunan mahasiswa ITB, UNS, serta mitra industri seperti Sinarmas Land.</li>
+                <li>Menyusun dan menerbitkan basis data terstruktur yang menghubungkan jaringan lebih dari 200 alumni PWK ITS.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Managed a team of 8 staff members across 2 bureaus to execute 4 major programs and 3 departmental agendas.</li>
+                <li>Established external collaborations with student associations at ITB, UNS, and industry partners including Sinarmas Land.</li>
+                <li>Compiled and published a structured alumni database connecting a network of over 200 PWK ITS alumni.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/org-hubeks-1.jpg" alt="Dokumentasi Hubungan Eksternal HMPL ITS">
+            </div>
+          </div>
         </div>
 
-        <div class="org-card">
-          <span class="period-badge">Mar 2024 – Nov 2024</span>
-          <h3 data-id="Koordinator Organizing Committee" data-en="Organizing Committee Coordinator">Koordinator Organizing Committee</h3>
-          <p class="institution">Kaderisasi Palamarta 2024</p>
-          <p class="desc-text" data-id="Merancang konsep program kaderisasi dan memimpin lebih dari 30 staf yang terbagi ke dalam 6 divisi operasional." data-en="Designed the cadre development program concept and led over 30 staff members across 6 operational divisions.">
-            Merancang konsep program kaderisasi dan memimpin lebih dari 30 staf yang terbagi ke dalam 6 divisi operasional.
+        <!-- Organisasi 2 -->
+        <div class="org-card clickable-card">
+          <span class="period-badge item-period">Mar 2024 – Nov 2024</span>
+          <h3 class="item-title" data-id="Koordinator Organizing Committee" data-en="Organizing Committee Coordinator">Koordinator Organizing Committee</h3>
+          <p class="institution item-subtitle">Kaderisasi Palamarta 2024</p>
+          <p class="desc-text" data-id="Merancang keseluruhan konsep program kaderisasi dan memimpin lebih dari 30 staf yang terbagi ke dalam 6 divisi operasional." data-en="Designed the overall cadre development program concept and led over 30 staff members across 6 operational divisions.">
+            Merancang keseluruhan konsep program kaderisasi dan memimpin lebih dari 30 staf yang terbagi ke dalam 6 divisi operasional.
           </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Merencanakan dan merancang keseluruhan konsep program kaderisasi mahasiswa baru PWK ITS.</li>
+                <li>Mengoordinasikan 7 kegiatan utama dan memimpin lebih dari 30 staf dalam 6 divisi (Acara, Liaison Officer, Humas, Perlengkapan, Sekretariat, dan Dokumentasi).</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Planned and designed the overall cadre development program concept for PWK ITS freshmen.</li>
+                <li>Coordinated 7 main events and led over 30 staff across 6 divisions (Events, Liaison Officer, Public Relations, Logistics, Secretariat, and Documentation).</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/org-palamarta-1.jpg" alt="Dokumentasi Kaderisasi Palamarta">
+            </div>
+          </div>
         </div>
 
-        <div class="org-card">
-          <span class="period-badge">Feb 2024 – Okt 2024</span>
-          <h3 data-id="Staf Ahli Public Relation" data-en="Senior Staff of Public Relations">Staf Ahli Public Relation</h3>
-          <p class="institution">PLANOPOLIS ITS 2024</p>
+        <!-- Organisasi 3 -->
+        <div class="org-card clickable-card">
+          <span class="period-badge item-period">Feb 2024 – Okt 2024</span>
+          <h3 class="item-title" data-id="Staf Ahli Public Relation" data-en="Senior Staff of Public Relations">Staf Ahli Public Relation</h3>
+          <p class="institution item-subtitle">PLANOPOLIS ITS 2024</p>
           <p class="desc-text" data-id="Melakukan wawancara seleksi panitia dan memimpin jangkauan publikasi ke lebih dari 20 provinsi untuk menyukseskan roadshow daring maupun luring di lebih dari 20 SMA." data-en="Conducted committee selection interviews and led outreach across over 20 provinces to secure offline and online roadshows at over 20 high schools.">
             Melakukan wawancara seleksi panitia dan memimpin jangkauan publikasi ke lebih dari 20 provinsi untuk menyukseskan roadshow daring maupun luring di lebih dari 20 SMA.
           </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Menyeleksi staf divisi melalui wawancara terstruktur dan mengoordinasikan distribusi informasi ke sekolah menengah di lebih dari 20 provinsi di Indonesia.</li>
+                <li>Menyelenggarakan lebih dari 20 sesi sosialisasi dan roadshow baik secara luring maupun daring.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Selected division staff via structured interviews and coordinated outreach to high schools across more than 20 Indonesian provinces.</li>
+                <li>Executed over 20 offline and online roadshow and socialization sessions.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/org-planopolis-1.jpg" alt="Dokumentasi PLANOPOLIS ITS">
+            </div>
+          </div>
         </div>
 
-        <div class="org-card">
-          <span class="period-badge">Des 2023 – Feb 2024</span>
-          <h3 data-id="Ketua KPU HMPL ITS 2024" data-en="Chairman of Student Election Commission (KPU)">Ketua KPU HMPL ITS 2024</h3>
-          <p class="institution">HMPL ITS</p>
-          <p class="desc-text" data-id="Menyelenggarakan pemilihan umum raya mahasiswa yang melibatkan 460 pemilih terdaftar serta mengelola forum kampanye terbuka bersama 3 panelis." data-en="Organized a student general election involving 460 registered voters and managed an open campaign forum with 3 panelists.">
-            Menyelenggarakan pemilihan umum raya mahasiswa yang melibatkan 460 pemilih terdaftar serta mengelola forum kampanye terbuka bersama 3 panelis.
+        <!-- Organisasi 4 -->
+        <div class="org-card clickable-card">
+          <span class="period-badge item-period">Des 2023 – Feb 2024</span>
+          <h3 class="item-title" data-id="Ketua KPU HMPL ITS 2024" data-en="Chairman of Student Election Commission (KPU)">Ketua KPU HMPL ITS 2024</h3>
+          <p class="institution item-subtitle">HMPL ITS</p>
+          <p class="desc-text" data-id="Menyelenggarakan pemilihan umum raya mahasiswa yang melibatkan 460 pemilih tetap serta mengelola forum kampanye terbuka bersama 3 panelis." data-en="Organized a student general election involving 460 registered voters and managed an open campaign forum with 3 panelists.">
+            Menyelenggarakan pemilihan umum raya mahasiswa yang melibatkan 460 pemilih tetap serta mengelola forum kampanye terbuka bersama 3 panelis.
           </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Menyusun rangkaian kegiatan pemilihan umum raya mahasiswa serta mengelola daftar pemilih tetap sebanyak 460 mahasiswa.</li>
+                <li>Menyelenggarakan kampanye terbuka yang menghadirkan 3 panelis dari berbagai organisasi mahasiswa di lingkungan HMPL ITS.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Structured the general election timeline and managed a voter roll of 460 registered students.</li>
+                <li>Organized an open campaign forum featuring 3 panelists from various student organizations within HMPL ITS.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/org-kpu-1.jpg" alt="Dokumentasi KPU HMPL ITS">
+            </div>
+          </div>
+        </div>
+
+        <!-- Organisasi 5 -->
+        <div class="org-card clickable-card">
+          <span class="period-badge item-period">Jun 2023 – Agu 2023</span>
+          <h3 class="item-title" data-id="Koordinator Divisi Logistik" data-en="Logistics Division Coordinator">Koordinator Divisi Logistik</h3>
+          <p class="institution item-subtitle">OKKBK PWK ITS 2023</p>
+          <p class="desc-text" data-id="Mengelola pengadaan perlengkapan lintas divisi serta mengoordinasikan mobilisasi lapangan pada hari pelaksanaan orientasi mahasiswa baru." data-en="Managed cross-division equipment procurement and coordinated field mobilization during freshman orientation event days.">
+            Mengelola pengadaan perlengkapan lintas divisi serta mengoordinasikan mobilisasi lapangan pada hari pelaksanaan orientasi mahasiswa baru.
+          </p>
+          <span class="click-hint" data-id="Lihat detail & dokumentasi →" data-en="View details & documentation →">Lihat detail & dokumentasi →</span>
+
+          <div class="modal-hidden-content">
+            <div class="detail-id">
+              <ul>
+                <li>Menyusun inventaris kebutuhan lintas divisi dan mengelola jadwal distribusi perlengkapan secara tepat waktu di lapangan selama orientasi jurusan.</li>
+              </ul>
+            </div>
+            <div class="detail-en">
+              <ul>
+                <li>Compiled cross-divisional equipment inventories and managed on-site distribution schedules punctually during department orientation.</li>
+              </ul>
+            </div>
+            <div class="detail-images">
+              <img src="assets/org-okkbk-1.jpg" alt="Dokumentasi OKKBK PWK ITS 2023">
+            </div>
+          </div>
         </div>
 
       </div>
@@ -227,7 +607,10 @@
   <!-- Keahlian & Sertifikasi -->
   <section id="skills" class="section bg-light">
     <div class="container">
-      <h2 class="section-title" data-id="Keahlian & Sertifikasi" data-en="Skills & Certifications">Keahlian & Sertifikasi</h2>
+      <div class="section-heading">
+        <span class="section-num">05</span>
+        <h2 class="section-title" data-id="Keahlian & Sertifikasi" data-en="Skills & Certifications">Keahlian & Sertifikasi</h2>
+      </div>
       <div class="skills-grid">
         <div class="skill-box">
           <h4 data-id="GIS & Penginderaan Jauh" data-en="GIS & Remote Sensing">GIS & Penginderaan Jauh</h4>
@@ -239,7 +622,7 @@
         </div>
         <div class="skill-box">
           <h4 data-id="Sertifikasi & Analisis Kuantitatif" data-en="Certifications & Quantitative Analysis">Sertifikasi & Analisis Kuantitatif</h4>
-          <p data-id="Memulai Pemrograman dengan Python (Dicoding Indonesia), Pemodelan Statistik (PLS-SEM, ANOVA)" data-en="Starting Programming with Python (Dicoding Indonesia), Statistical Modeling (PLS-SEM, ANOVA)">Memulai Pemrograman dengan Python (Dicoding Indonesia), Pemodelan Statistik (PLS-SEM, ANOVA)</p>
+          <p data-id="TEFL Test by ITS (Skor: 563/677), Memulai Pemrograman dengan Python (Dicoding), Pemodelan Statistik (PLS-SEM, ANOVA)" data-en="TEFL Test by ITS (Score: 563/677), Starting Programming with Python (Dicoding), Statistical Modeling (PLS-SEM, ANOVA)">TEFL Test by ITS (Skor: 563/677), Memulai Pemrograman dengan Python (Dicoding), Pemodelan Statistik (PLS-SEM, ANOVA)</p>
         </div>
       </div>
     </div>
@@ -261,10 +644,53 @@
     </div>
   </footer>
 
-  <!-- Modal Zoom Gambar -->
-  <div id="img-modal" class="modal">
-    <span class="close-modal">&times;</span>
-    <img class="modal-content" id="modal-img" alt="Zoomed Map">
+  <!-- Lightbox Pop-up Gambar Dokumentasi -->
+  <div id="image-lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Pratinjau Gambar">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- Floating Activity Log Pojok Kanan Bawah -->
+  <div id="floating-activity" class="floating-widget">
+    <div class="floating-header" id="floating-toggle">
+      <div class="floating-title-group">
+        <span class="status-dot"></span>
+        <span data-id="Log Aktivitas" data-en="Activity Log">Log Aktivitas</span>
+      </div>
+      <span class="floating-arrow">▲</span>
+    </div>
+
+    <div class="floating-body">
+      
+      <!-- Log 1 -->
+      <div class="activity-item">
+        <span class="activity-date" data-id="30 Nov 2026" data-en="Nov 30, 2026">30 Nov 2026</span>
+        <p data-id="Menyelesaikan kompilasi data spasial dan analisis buffer fasilitas publik untuk demo proyek BP Tapera di Urbansolv." data-en="Completed spatial data compilation and public facility buffer analysis for the BP Tapera demo project at Urbansolv.">
+          Menyelesaikan kompilasi data spasial dan analisis buffer fasilitas publik untuk demo proyek BP Tapera di Urbansolv.
+        </p>
+        <div class="activity-img detail-images">
+          <img src="assets/magang-urbansolv-4.png" alt="Buffer Analysis Proyek BP Tapera">
+        </div>
+      </div>
+
+      <!-- Log 2 -->
+      <div class="activity-item">
+        <span class="activity-date" data-id="15 Nov 2026" data-en="Nov 15, 2026">15 Nov 2026</span>
+        <p data-id="Membangun skrip otomasi web scraping data RDTR menggunakan Python dan Playwright untuk mempercepat pemetaan tata ruang." data-en="Built an automated RDTR spatial data web scraping script using Python and Playwright to accelerate zoning mapping.">
+          Membangun skrip otomasi web scraping data RDTR menggunakan Python dan Playwright untuk mempercepat pemetaan tata ruang.
+        </p>
+      </div>
+
+      <!-- Log 3 -->
+      <div class="activity-item">
+        <span class="activity-date" data-id="28 Okt 2026" data-en="Oct 28, 2026">28 Okt 2026</span>
+        <p data-id="Melakukan pemodelan network analysis untuk distribusi ritel dan hunian pada proyek InSite." data-en="Conducted network analysis modeling for retail and residential distribution in the InSite project.">
+          Melakukan pemodelan network analysis untuk distribusi ritel dan hunian pada proyek InSite.
+        </p>
+      </div>
+
+    </div>
   </div>
 
   <script src="script.js"></script>

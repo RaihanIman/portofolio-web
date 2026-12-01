@@ -1,37 +1,321 @@
-// Fitur Ganti Bahasa (ID / EN)
 const langToggleBtn = document.getElementById('lang-toggle');
 let currentLang = 'id';
+let savedExpScroll = null;
+let savedGridScroll = { project: null, org: null };
+let activeGridCards = { project: null, org: null };
+
+// 1. Fungsi Sinkronisasi Bahasa (ID / EN)
+function syncDetailLanguage() {
+  document.querySelectorAll('.detail-id').forEach((el) => {
+    el.style.display = currentLang === 'id' ? 'block' : 'none';
+  });
+  document.querySelectorAll('.detail-en').forEach((el) => {
+    el.style.display = currentLang === 'en' ? 'block' : 'none';
+  });
+
+  document.querySelectorAll('.clickable-card').forEach((card) => {
+    const hint = card.querySelector('.click-hint');
+    if (hint) {
+      hint.textContent = hint.getAttribute(`data-${currentLang}`);
+    }
+  });
+}
 
 langToggleBtn.addEventListener('click', () => {
   currentLang = currentLang === 'id' ? 'en' : 'id';
   langToggleBtn.textContent = currentLang === 'id' ? 'EN' : 'ID';
   document.documentElement.lang = currentLang;
 
-  const translatableElements = document.querySelectorAll('[data-id][data-en]');
-  translatableElements.forEach((el) => {
-    el.textContent = el.getAttribute(`data-${currentLang}`);
+  document.querySelectorAll('[data-id][data-en]').forEach((el) => {
+    if (!el.classList.contains('click-hint')) {
+      el.textContent = el.getAttribute(`data-${currentLang}`);
+    }
   });
-});
 
-// Fitur Perbesar Gambar Peta (Modal)
-const modal = document.getElementById('img-modal');
-const modalImg = document.getElementById('modal-img');
-const closeBtn = document.querySelector('.close-modal');
-const zoomableImages = document.querySelectorAll('.zoomable');
-
-zoomableImages.forEach((img) => {
-  img.addEventListener('click', () => {
-    modal.style.display = 'flex';
-    modalImg.src = img.src;
+  // Perbarui judul panel pratinjau jika sedang terbuka
+  ['project', 'org'].forEach((type) => {
+    const activeCard = activeGridCards[type];
+    const panel = document.getElementById(`${type}-preview-panel`);
+    if (activeCard && panel && panel.classList.contains('open')) {
+      const titleEl = activeCard.querySelector('.item-title');
+      const subEl = activeCard.querySelector('.item-subtitle');
+      const panelTitle = panel.querySelector('.grid-preview-header h3');
+      const panelSub = panel.querySelector('.grid-preview-subtitle');
+      if (titleEl && panelTitle) {
+        panelTitle.textContent = titleEl.getAttribute(`data-${currentLang}`) || titleEl.textContent;
+      }
+      if (subEl && panelSub) {
+        panelSub.textContent = subEl.getAttribute(`data-${currentLang}`) || subEl.textContent;
+      }
+    }
   });
+
+  syncDetailLanguage();
 });
 
-closeBtn.addEventListener('click', () => {
-  modal.style.display = 'none';
-});
-
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    modal.style.display = 'none';
+// 2. Bungkus isi .modal-hidden-content ke dalam .accordion-inner (untuk Pengalaman)
+document.querySelectorAll('.timeline .modal-hidden-content').forEach((content) => {
+  if (!content.querySelector('.accordion-inner')) {
+    const inner = document.createElement('div');
+    inner.className = 'accordion-inner';
+    while (content.firstChild) {
+      inner.appendChild(content.firstChild);
+    }
+    content.appendChild(inner);
   }
 });
+
+// 3. Ubah setiap <img> di dalam .detail-images menjadi <figure> + <figcaption>
+document.querySelectorAll('.detail-images').forEach((gallery) => {
+  const imgs = Array.from(gallery.querySelectorAll('img'));
+  imgs.forEach((img) => {
+    const figure = document.createElement('figure');
+    img.parentNode.insertBefore(figure, img);
+    figure.appendChild(img);
+
+    const captionText = img.getAttribute('alt');
+    if (captionText) {
+      const figcaption = document.createElement('figcaption');
+      figcaption.textContent = captionText;
+      figure.appendChild(figcaption);
+    }
+  });
+});
+
+// 4. Accordion Khusus Bagian Pengalaman Profesional (.timeline)
+document.querySelectorAll('.timeline .clickable-card').forEach((card) => {
+  card.addEventListener('click', () => {
+    const isCurrentlyOpen = card.classList.contains('active');
+    const anyOtherOpen = document.querySelector('.timeline .clickable-card.active');
+
+    if (isCurrentlyOpen) {
+      card.classList.remove('active');
+      if (savedExpScroll !== null) {
+        window.scrollTo({ top: savedExpScroll, behavior: 'smooth' });
+        savedExpScroll = null;
+      }
+      return;
+    }
+
+    if (!anyOtherOpen) {
+      savedExpScroll = window.scrollY;
+    }
+
+    document.querySelectorAll('.timeline .clickable-card.active').forEach((openCard) => {
+      openCard.classList.remove('active');
+    });
+
+    card.classList.add('active');
+
+    setTimeout(() => {
+      const navbarOffset = 88;
+      const cardTop = card.getBoundingClientRect().top + window.scrollY - navbarOffset;
+      window.scrollTo({ top: cardTop, behavior: 'smooth' });
+    }, 180);
+  });
+});
+
+// 5. Panel Pratinjau Besar Tepat di Atas Baris Kartu yang Diklik
+function setupGridPreview(type, gridSelector, cardSelector, panelId) {
+  const grid = document.querySelector(gridSelector);
+  const panel = document.getElementById(panelId);
+  const cards = Array.from(document.querySelectorAll(cardSelector));
+  if (!grid || !panel || !cards.length) return;
+
+  function closePanel() {
+    panel.classList.remove('open');
+    cards.forEach((c) => c.classList.remove('active'));
+    activeGridCards[type] = null;
+
+    if (savedGridScroll[type] !== null) {
+      window.scrollTo({ top: savedGridScroll[type], behavior: 'smooth' });
+      savedGridScroll[type] = null;
+    }
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isSameCard = activeGridCards[type] === card && panel.classList.contains('open');
+
+      // Klik kartu yang sama -> tutup panel & kembali ke koordinat awal
+      if (isSameCard) {
+        closePanel();
+        return;
+      }
+
+      // Simpan koordinat scroll tepat sebelum membuka panel baru
+      if (!panel.classList.contains('open')) {
+        savedGridScroll[type] = window.scrollY;
+      }
+
+      // Reset status terbuka sementara agar pengukuran posisi baris akurat
+      panel.classList.remove('open');
+      cards.forEach((c) => c.classList.remove('active'));
+      card.classList.add('active');
+      activeGridCards[type] = card;
+
+      // Cari kartu pertama pada baris yang sama dengan kartu yang diklik
+      const targetRowTop = card.offsetTop;
+      const firstCardInRow = cards.find((c) => Math.abs(c.offsetTop - targetRowTop) < 12) || card;
+
+      // Sisipkan panel tepat sebelum kartu pertama pada baris tersebut
+      grid.insertBefore(panel, firstCardInRow);
+
+      const titleEl = card.querySelector('.item-title');
+      const subEl = card.querySelector('.item-subtitle');
+      const hiddenContent = card.querySelector('.modal-hidden-content');
+
+      const titleText = titleEl
+        ? (titleEl.getAttribute(`data-${currentLang}`) || titleEl.textContent)
+        : '';
+      const subText = subEl
+        ? (subEl.getAttribute(`data-${currentLang}`) || subEl.textContent)
+        : '';
+
+      panel.innerHTML = `
+        <div class="grid-preview-inner">
+          <div class="grid-preview-box" title="Klik di mana saja pada kotak ini untuk menutup">
+            <div class="grid-preview-header">
+              <div>
+                <h3>${titleText}</h3>
+                ${subText ? `<p class="grid-preview-subtitle">${subText}</p>` : ''}
+              </div>
+              <button type="button" class="close-preview-btn" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="grid-preview-body">
+              ${hiddenContent ? hiddenContent.innerHTML : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      syncDetailLanguage();
+
+      // Buka panel secara halus pada frame berikutnya
+      requestAnimationFrame(() => {
+        panel.classList.add('open');
+      });
+
+      // Klik DI MANA SAJA pada kotak popup untuk menutup (kecuali klik gambar dokumentasi)
+      const previewBox = panel.querySelector('.grid-preview-box');
+      if (previewBox) {
+        previewBox.addEventListener('click', (ev) => {
+          if (ev.target.matches('.detail-images img')) {
+            return; // Biarkan gambar membuka lightbox
+          }
+          ev.stopPropagation();
+          closePanel();
+        });
+      }
+
+      // Arahkan layar halus tepat ke panel yang baru muncul di atas baris tersebut
+      setTimeout(() => {
+        const navbarOffset = 88;
+        const panelTop = panel.getBoundingClientRect().top + window.scrollY - navbarOffset;
+        window.scrollTo({ top: panelTop, behavior: 'smooth' });
+      }, 180);
+    });
+  });
+}
+
+setupGridPreview('project', '.project-grid', '.project-grid .clickable-card', 'project-preview-panel');
+setupGridPreview('org', '.org-grid', '.org-grid .clickable-card', 'org-preview-panel');
+
+// 6. Fitur Pop-up Perbesar Gambar Dokumentasi (Lightbox)
+const lightbox = document.getElementById('image-lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.querySelector('.lightbox-close');
+
+document.addEventListener('click', (e) => {
+  if (e.target.matches('.detail-images img')) {
+    e.stopPropagation();
+    lightboxImg.src = e.target.getAttribute('src');
+    lightboxCaption.textContent = e.target.getAttribute('alt') || '';
+    lightbox.style.display = 'flex';
+  }
+});
+
+function closeLightbox() {
+  lightbox.style.display = 'none';
+}
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target !== lightboxImg) {
+    closeLightbox();
+  }
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+    closeLightbox();
+  }
+});
+
+// 7. Fitur Buka-Tutup Floating Activity Log
+const floatingWidget = document.getElementById('floating-activity');
+const floatingToggle = document.getElementById('floating-toggle');
+
+if (floatingToggle && floatingWidget) {
+  floatingToggle.addEventListener('click', () => {
+    floatingWidget.classList.toggle('open');
+  });
+}
+
+// 8. Fitur Transisi Scroll Reveal & Active Navbar (Scroll-Spy Akurat)
+const sections = document.querySelectorAll('section[id], footer[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+// A. Scroll Reveal berulang untuk setiap section (kecuali hero paling atas)
+sections.forEach((sec) => {
+  if (sec.id !== 'about') {
+    sec.classList.add('reveal-section');
+  }
+});
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      } else {
+        entry.target.classList.remove('is-visible');
+      }
+    });
+  },
+  {
+    threshold: 0.1
+  }
+);
+
+sections.forEach((sec) => revealObserver.observe(sec));
+
+// B. Active Navbar berbasis posisi scroll (tidak akan melompat ke section sebelumnya)
+function updateActiveNav() {
+  const scrollPos = window.scrollY + 140; // Offset tinggi navbar + ruang baca
+  let currentId = 'about';
+
+  sections.forEach((sec) => {
+    const top = sec.offsetTop;
+    const height = sec.offsetHeight;
+    if (scrollPos >= top && scrollPos < top + height) {
+      currentId = sec.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.remove('active-nav');
+    if (link.getAttribute('href') === `#${currentId}`) {
+      link.classList.add('active-nav');
+    }
+  });
+}
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+
+// Jalankan saat halaman dimuat
+syncDetailLanguage();
