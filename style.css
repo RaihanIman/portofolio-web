@@ -562,6 +562,188 @@ body {
   margin-bottom: 10px;
 }
 
+/* Box Dropdown 1 Kolom untuk Sisa Kepanitiaan Lainnya */
+.org-additional-box {
+  margin-top: 24px;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 26px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.3s ease;
+}
+
+.org-additional-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+}
+
+.org-additional-box.open {
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.1);
+}
+
+.org-additional-box .additional-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.additional-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dropdown-arrow {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: #e0f2fe;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.35s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.org-additional-box.open .dropdown-arrow {
+  transform: rotate(180deg);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.additional-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.org-additional-box .additional-header h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.dropdown-hint {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.org-additional-box:hover .dropdown-hint {
+  text-decoration: underline;
+}
+
+.org-additional-box.open .dropdown-hint {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.org-additional-box .additional-year {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-alt);
+  padding: 4px 12px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Animasi Buka-Tutup Halus */
+.additional-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 1px dashed transparent;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.35s ease,
+    margin-top 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+    padding-top 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 0.35s ease;
+}
+
+.org-additional-box.open .additional-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 18px;
+  padding-top: 6px;
+  border-top-color: var(--border);
+}
+
+.additional-collapse-inner {
+  overflow: hidden;
+}
+
+.additional-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.additional-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.additional-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.additional-title-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.additional-title-line strong {
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.role-pill {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.additional-info p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.additional-date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .additional-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
 /* Skills */
 .skills-grid {
   display: grid;
@@ -1024,6 +1206,9 @@ body {
   .hero-photo img {
     width: 210px;
     height: auto;
+  }
+  .org-additional-box .additional-list {
+    grid-template-columns: 1fr;
   }
   .floating-widget {
     width: calc(100% - 32px);
