@@ -1,8 +1,8 @@
 const langToggleBtn = document.getElementById('lang-toggle');
 let currentLang = 'id';
 let savedExpScroll = null;
-let savedGridScroll = { project: null, org: null };
-let activeGridCards = { project: null, org: null };
+let savedGridScroll = { project: null, org: null, cert: null };
+let activeGridCards = { project: null, org: null, cert: null };
 
 // 1. Fungsi Sinkronisasi Bahasa (ID / EN)
 function syncDetailLanguage() {
@@ -33,7 +33,7 @@ langToggleBtn.addEventListener('click', () => {
   });
 
   // Perbarui judul panel pratinjau jika sedang terbuka
-  ['project', 'org'].forEach((type) => {
+  ['project', 'org', 'cert'].forEach((type) => {
     const activeCard = activeGridCards[type];
     const panel = document.getElementById(`${type}-preview-panel`);
     if (activeCard && panel && panel.classList.contains('open')) {
@@ -138,28 +138,23 @@ function setupGridPreview(type, gridSelector, cardSelector, panelId) {
       e.stopPropagation();
       const isSameCard = activeGridCards[type] === card && panel.classList.contains('open');
 
-      // Klik kartu yang sama -> tutup panel & kembali ke koordinat awal
       if (isSameCard) {
         closePanel();
         return;
       }
 
-      // Simpan koordinat scroll tepat sebelum membuka panel baru
       if (!panel.classList.contains('open')) {
         savedGridScroll[type] = window.scrollY;
       }
 
-      // Reset status terbuka sementara agar pengukuran posisi baris akurat
       panel.classList.remove('open');
       cards.forEach((c) => c.classList.remove('active'));
       card.classList.add('active');
       activeGridCards[type] = card;
 
-      // Cari kartu pertama pada baris yang sama dengan kartu yang diklik
       const targetRowTop = card.offsetTop;
       const firstCardInRow = cards.find((c) => Math.abs(c.offsetTop - targetRowTop) < 12) || card;
 
-      // Sisipkan panel tepat sebelum kartu pertama pada baris tersebut
       grid.insertBefore(panel, firstCardInRow);
 
       const titleEl = card.querySelector('.item-title');
@@ -192,24 +187,21 @@ function setupGridPreview(type, gridSelector, cardSelector, panelId) {
 
       syncDetailLanguage();
 
-      // Buka panel secara halus pada frame berikutnya
       requestAnimationFrame(() => {
         panel.classList.add('open');
       });
 
-      // Klik DI MANA SAJA pada kotak popup untuk menutup (kecuali klik gambar dokumentasi)
       const previewBox = panel.querySelector('.grid-preview-box');
       if (previewBox) {
         previewBox.addEventListener('click', (ev) => {
           if (ev.target.matches('.detail-images img')) {
-            return; // Biarkan gambar membuka lightbox
+            return;
           }
           ev.stopPropagation();
           closePanel();
         });
       }
 
-      // Arahkan layar halus tepat ke panel yang baru muncul di atas baris tersebut
       setTimeout(() => {
         const navbarOffset = 88;
         const panelTop = panel.getBoundingClientRect().top + window.scrollY - navbarOffset;
@@ -221,6 +213,7 @@ function setupGridPreview(type, gridSelector, cardSelector, panelId) {
 
 setupGridPreview('project', '.project-grid', '.project-grid .clickable-card', 'project-preview-panel');
 setupGridPreview('org', '.org-grid', '.org-grid .clickable-card', 'org-preview-panel');
+setupGridPreview('cert', '.cert-list', '.cert-list .clickable-card', 'cert-preview-panel');
 
 // 6. Fitur Pop-up Perbesar Gambar Dokumentasi (Lightbox)
 const lightbox = document.getElementById('image-lightbox');
@@ -269,7 +262,6 @@ if (floatingToggle && floatingWidget) {
 const sections = document.querySelectorAll('section[id], footer[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
-// A. Scroll Reveal berulang untuk setiap section (kecuali hero paling atas)
 sections.forEach((sec) => {
   if (sec.id !== 'about') {
     sec.classList.add('reveal-section');
@@ -293,9 +285,8 @@ const revealObserver = new IntersectionObserver(
 
 sections.forEach((sec) => revealObserver.observe(sec));
 
-// B. Active Navbar berbasis posisi scroll (tidak akan melompat ke section sebelumnya)
 function updateActiveNav() {
-  const scrollPos = window.scrollY + 140; // Offset tinggi navbar + ruang baca
+  const scrollPos = window.scrollY + 140;
   let currentId = 'about';
 
   sections.forEach((sec) => {
@@ -316,6 +307,49 @@ function updateActiveNav() {
 
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 updateActiveNav();
+
+// 9. Tombol Panah Scroll Melayang (Turun ke Section Berikutnya / Naik ke Atas di Akhir Halaman)
+const scrollNavBtn = document.getElementById('scroll-nav-btn');
+
+if (scrollNavBtn) {
+  const orderedSections = Array.from(document.querySelectorAll('section[id], footer[id]'));
+  const footerEl = document.getElementById('contact');
+
+  function updateScrollNavBtn() {
+    let isAtBottom = false;
+
+    if (footerEl) {
+      const rect = footerEl.getBoundingClientRect();
+      // Jika bagian atas footer sudah masuk ke dalam area layar
+      isAtBottom = rect.top <= window.innerHeight - 60;
+    }
+
+    if (isAtBottom) {
+      scrollNavBtn.classList.add('to-top');
+      scrollNavBtn.setAttribute('aria-label', 'Kembali ke atas');
+    } else {
+      scrollNavBtn.classList.remove('to-top');
+      scrollNavBtn.setAttribute('aria-label', 'Lanjut ke bagian berikutnya');
+    }
+  }
+
+  scrollNavBtn.addEventListener('click', () => {
+    if (scrollNavBtn.classList.contains('to-top')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const nextSection = orderedSections.find((sec) => sec.getBoundingClientRect().top > 120);
+      if (nextSection) {
+        nextSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  });
+
+  window.addEventListener('scroll', updateScrollNavBtn, { passive: true });
+  document.addEventListener('scroll', updateScrollNavBtn, { passive: true, capture: true });
+  updateScrollNavBtn();
+}
 
 // Jalankan saat halaman dimuat
 syncDetailLanguage();
