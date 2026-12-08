@@ -4,6 +4,12 @@ let savedExpScroll = null;
 let savedGridScroll = { project: null, org: null, cert: null };
 let activeGridCards = { project: null, org: null, cert: null };
 
+// Helper: Cek apakah pengguna baru saja menyeleksi (drag) teks
+function hasTextSelection() {
+  const selection = window.getSelection();
+  return selection && selection.toString().trim().length > 0;
+}
+
 // 1. Fungsi Sinkronisasi Bahasa (ID / EN)
 function syncDetailLanguage() {
   document.querySelectorAll('.detail-id').forEach((el) => {
@@ -53,7 +59,7 @@ langToggleBtn.addEventListener('click', () => {
   syncDetailLanguage();
 });
 
-// 2. Bungkus isi .modal-hidden-content ke dalam .accordion-inner (untuk Pengalaman)
+// 2. Bungkus isi .modal-hidden-content ke dalam .accordion-inner (untuk Pengalaman & Pendidikan)
 document.querySelectorAll('.timeline .modal-hidden-content').forEach((content) => {
   if (!content.querySelector('.accordion-inner')) {
     const inner = document.createElement('div');
@@ -82,10 +88,14 @@ document.querySelectorAll('.detail-images').forEach((gallery) => {
   });
 });
 
-// 4. Accordion Khusus Bagian Pengalaman Profesional (.timeline)
+// 4. Accordion Khusus Bagian Pengalaman Profesional & Pendidikan (.timeline)
 document.querySelectorAll('.timeline .clickable-card').forEach((card) => {
   card.addEventListener('click', (e) => {
     if (e.target.closest('.detail-images figure')) {
+      return;
+    }
+
+    if (hasTextSelection()) {
       return;
     }
 
@@ -140,6 +150,11 @@ function setupGridPreview(type, gridSelector, cardSelector, panelId) {
   cards.forEach((card) => {
     card.addEventListener('click', (e) => {
       e.stopPropagation();
+
+      if (hasTextSelection()) {
+        return;
+      }
+
       const isSameCard = activeGridCards[type] === card && panel.classList.contains('open');
 
       if (isSameCard) {
@@ -199,6 +214,9 @@ function setupGridPreview(type, gridSelector, cardSelector, panelId) {
       if (previewBox) {
         previewBox.addEventListener('click', (ev) => {
           if (ev.target.closest('.detail-images figure')) {
+            return;
+          }
+          if (hasTextSelection()) {
             return;
           }
           ev.stopPropagation();
