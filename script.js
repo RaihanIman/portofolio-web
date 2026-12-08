@@ -84,7 +84,11 @@ document.querySelectorAll('.detail-images').forEach((gallery) => {
 
 // 4. Accordion Khusus Bagian Pengalaman Profesional (.timeline)
 document.querySelectorAll('.timeline .clickable-card').forEach((card) => {
-  card.addEventListener('click', () => {
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.detail-images figure')) {
+      return;
+    }
+
     const isCurrentlyOpen = card.classList.contains('active');
     const anyOtherOpen = document.querySelector('.timeline .clickable-card.active');
 
@@ -194,7 +198,7 @@ function setupGridPreview(type, gridSelector, cardSelector, panelId) {
       const previewBox = panel.querySelector('.grid-preview-box');
       if (previewBox) {
         previewBox.addEventListener('click', (ev) => {
-          if (ev.target.matches('.detail-images img')) {
+          if (ev.target.closest('.detail-images figure')) {
             return;
           }
           ev.stopPropagation();
